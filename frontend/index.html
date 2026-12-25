@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f4f6f5">
+	<title>Spideyy Parking</title>
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/code128.js" defer></script>
+	<script src="/app.js" defer></script>
+</head>
+<body>
+	<header class="topbar">
+		<a class="brand" href="#home" data-page="home" aria-label="Spideyy Parking home">
+			<span class="brand-mark" aria-hidden="true">S</span>
+			<span>Spideyy <strong>Parking</strong></span>
+		</a>
+		<nav id="main-nav" class="main-nav" aria-label="Main navigation" hidden>
+			<a href="#home" data-page="home">Home</a>
+			<a href="#history" data-page="history">Booking history</a>
+			<a href="#about" data-page="about">About</a>
+			<a id="admin-nav" href="#admin" data-page="admin" hidden>Admin dashboard</a>
+		</nav>
+		<div class="topbar-actions">
+			<span id="session-label" class="session-label">Guest</span>
+			<button id="logout-button" class="button button-outline button-small" type="button" hidden>Sign out</button>
+		</div>
+	</header>
+
+	<main class="page-shell">
+		<p id="global-message" class="global-message" role="status"></p>
+
+		<section id="login-page" class="page-view login-page" aria-labelledby="login-title">
+			<div class="login-pitch">
+				<p class="eyebrow">CHENNAI PARKING, MADE SIMPLE</p>
+				<h1>Find your spot.<br><span>Skip the search.</span></h1>
+				<p>See live demo availability, book with confidence, and carry a barcode receipt right on your phone.</p>
+				<div class="login-bullets">
+					<span>10 Chennai demo grounds</span>
+					<span>Clear hourly ₹ pricing</span>
+					<span>Code 128 booking receipts</span>
+				</div>
+			</div>
+			<section class="panel login-card">
+				<p class="eyebrow">YOUR PARKING ACCOUNT</p>
+				<h2 id="login-title">Welcome back</h2>
+				<p id="auth-copy" class="muted">Sign in to enter Spideyy Parking.</p>
+				<form id="auth-form" class="form-stack">
+					<label for="email">Email address</label>
+					<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+					<label for="password">Password</label>
+					<input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+					<button id="auth-submit" class="button button-primary" type="submit">Sign in</button>
+				</form>
+				<button id="auth-toggle" class="text-button" type="button">New here? Create an account</button>
+				<p id="auth-message" class="message" role="status"></p>
+			</section>
+		</section>
+
+		<section id="home-page" class="page-view" aria-labelledby="home-title" hidden>
+			<div class="page-heading">
+				<p class="eyebrow">LIVE PARKING AVAILABILITY</p>
+				<h1 id="home-title">Your next spot is <span>closer.</span></h1>
+				<p>Choose a Chennai area to find the nearest demo ground.</p>
+			</div>
+			<section class="panel">
+				<form id="area-form" class="area-search">
+					<div class="field-grow">
+						<label for="area-input">Chennai area</label>
+						<input id="area-input" name="area" list="chennai-areas" placeholder="Try Taramani">
+						<datalist id="chennai-areas">
+							<option value="Velachery"></option>
+							<option value="Adyar"></option>
+							<option value="T. Nagar"></option>
+							<option value="Anna Nagar"></option>
+							<option value="Guindy"></option>
+							<option value="Tambaram"></option>
+							<option value="Mylapore"></option>
+							<option value="Porur"></option>
+							<option value="Egmore"></option>
+							<option value="Thoraipakkam"></option>
+							<option value="Taramani"></option>
+							<option value="Perungudi"></option>
+							<option value="Thiruvanmiyur"></option>
+							<option value="Besant Nagar"></option>
+							<option value="Pallikaranai"></option>
+							<option value="Chromepet"></option>
+							<option value="Pallavaram"></option>
+							<option value="Saidapet"></option>
+							<option value="Nungambakkam"></option>
+							<option value="Sholinganallur"></option>
+						</datalist>
+					</div>
+					<button class="button button-primary" type="submit">Find nearest ground</button>
+				</form>
+				<p id="ground-message" class="ground-message" role="status"></p>
+				<div class="ground-summary">
+					<div>
+						<p class="eyebrow">SELECTED PARKING GROUND</p>
+						<h2 id="ground-name">Finding a nearby ground…</h2>
+					</div>
+					<a id="directions-link" class="button button-outline" href="#" target="_blank" rel="noopener noreferrer">
+						Directions <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="panel slot-panel" aria-labelledby="slots-heading">
+				<div class="section-heading">
+					<div>
+						<p class="eyebrow">CHOOSE YOUR SPACE</p>
+						<h2 id="slots-heading">Live slot map</h2>
+					</div>
+					<span class="live-pill"><span></span> LIVE</span>
+				</div>
+				<div class="slot-toolbar">
+					<label for="vehicle-filter">Vehicle type</label>
+					<select id="vehicle-filter">
+						<option value="">All vehicle types</option>
+						<option value="BIKE">Bike</option>
+						<option value="CAR">Car</option>
+						<option value="TRUCK">Truck</option>
+						<option value="EV">EV</option>
+					</select>
+				</div>
+				<div class="legend" aria-label="Slot status legend">
+					<span><i class="legend-dot free"></i> Free</span>
+					<span><i class="legend-dot reserved"></i> Reserved</span>
+					<span><i class="legend-dot occupied"></i> Occupied</span>
+				</div>
+				<div id="slot-grid" class="slot-grid" aria-live="polite"></div>
+				<p id="slots-message" class="message" role="status"></p>
+			</section>
+		</section>
+
+		<section id="booking-page" class="page-view" aria-labelledby="booking-title" hidden>
+			<button class="text-button back-link" type="button" data-page="home">← Back to slots</button>
+			<div class="page-heading compact">
+				<p class="eyebrow">BOOKING DETAILS</p>
+				<h1 id="booking-title">Review your <span>spot.</span></h1>
+			</div>
+			<div class="booking-layout">
+				<section class="panel">
+					<p class="eyebrow">YOUR SELECTED SPACE</p>
+					<h2 id="booking-ground-name">Parking ground</h2>
+					<p id="booking-slot-details" class="muted"></p>
+					<div class="barcode-preview">
+						<div id="booking-barcode-graphic"></div>
+						<p>Slot barcode · <strong id="booking-barcode-value"></strong></p>
+					</div>
+				</section>
+				<section class="panel booking-price-panel">
+					<label for="duration-hours">Parking duration</label>
+					<select id="duration-hours">
+						<option value="1">1 hour</option>
+						<option value="2" selected>2 hours</option>
+						<option value="4">4 hours</option>
+						<option value="8">8 hours</option>
+						<option value="12">12 hours</option>
+						<option value="24">24 hours</option>
+					</select>
+					<p id="booking-rate" class="price-line"></p>
+					<p id="booking-total" class="price-total"></p>
+					<button id="proceed-to-payment" class="button button-primary button-wide" type="button">Continue to payment</button>
+					<p class="muted">The final price is checked by the server when you confirm.</p>
+				</section>
+			</div>
+		</section>
+
+		<section id="payment-page" class="page-view" aria-labelledby="payment-title" hidden>
+			<button id="payment-back" class="text-button back-link" type="button">← Back to booking</button>
+			<div id="payment-options-view">
+				<div class="page-heading compact">
+					<p class="eyebrow">DEMO CHECKOUT</p>
+					<h1 id="payment-title">Choose how to <span>pay.</span></h1>
+					<p id="payment-summary" class="muted"></p>
+				</div>
+				<div class="payment-options">
+					<section class="panel payment-option">
+						<span class="payment-mark">G</span>
+						<div>
+							<h2>GPay (Demo)</h2>
+							<p class="muted">Simulated only. No UPI, PIN, or card details.</p>
+						</div>
+						<button id="pay-gpay-button" class="button button-primary" type="button">Pay (Demo)</button>
+					</section>
+					<section class="panel payment-option">
+						<span class="payment-mark cash-mark">₹</span>
+						<div>
+							<h2>Cash</h2>
+							<p class="muted">Confirm now and pay at the parking ground.</p>
+						</div>
+						<button id="pay-cash-button" class="button button-outline" type="button">Confirm cash booking</button>
+					</section>
+				</div>
+				<p id="payment-error" class="message" role="status"></p>
+			</div>
+			<section id="receipt-view" class="panel receipt-card" aria-labelledby="receipt-title" hidden>
+				<p class="eyebrow">BOOKING RECEIPT</p>
+				<p id="receipt-status-banner" class="receipt-status-banner" role="status"></p>
+				<h2 id="receipt-title">Booking confirmed</h2>
+				<dl class="receipt-details">
+					<div><dt>Booking ID</dt><dd id="receipt-booking-id"></dd></div>
+					<div><dt>Parking ground</dt><dd id="receipt-ground"></dd></div>
+					<div><dt>Slot · Vehicle</dt><dd id="receipt-slot-vehicle"></dd></div>
+					<div><dt>Total amount</dt><dd id="receipt-total"></dd></div>
+					<div><dt>Payment method · Status</dt><dd id="receipt-payment"></dd></div>
+					<div><dt>Booking time</dt><dd id="receipt-booked-at"></dd></div>
+					<div><dt>Expiry time</dt><dd id="receipt-expires-at"></dd></div>
+				</dl>
+				<div class="receipt-barcode">
+					<div id="receipt-barcode-graphic"></div>
+					<p>Code 128 · <strong id="receipt-barcode-value"></strong></p>
+				</div>
+				<button id="receipt-done" class="button button-primary" type="button">Done</button>
+			</section>
+		</section>
+
+		<section id="history-page" class="page-view" aria-labelledby="history-title" hidden>
+			<div class="page-heading compact">
+				<p class="eyebrow">YOUR ACCOUNT</p>
+				<h1 id="history-title">Booking <span>history.</span></h1>
+				<p>Open a receipt or cancel an active booking.</p>
+			</div>
+			<section class="panel">
+				<div id="booking-list" class="booking-list"></div>
+			</section>
+		</section>
+
+		<section id="about-page" class="page-view" aria-labelledby="about-title" hidden>
+			<div class="page-heading compact">
+				<p class="eyebrow">ABOUT THIS DEMO</p>
+				<h1 id="about-title">Parking, made <span>clear.</span></h1>
+			</div>
+			<section class="panel about-panel">
+				<h2>Spideyy Parking</h2>
+				<p>Spideyy Parking is a college and resume project that demonstrates a simple, safer way to find and book parking in Chennai.</p>
+				<div class="about-grid">
+					<article><strong>10 Chennai grounds</strong><p>Explore demo locations across Velachery, Adyar, T. Nagar, Anna Nagar, Guindy, Tambaram, Mylapore, Porur, Egmore, and Thoraipakkam.</p></article>
+					<article><strong>Clear ₹ pricing</strong><p>Hourly rates are set by vehicle type and the server calculates the booking total.</p></article>
+					<article><strong>Double-booking protection</strong><p>A database row lock ensures that only one customer can reserve a slot at a time.</p></article>
+					<article><strong>Barcode receipts</strong><p>Every slot has a unique Code 128 barcode, shown on the booking receipt.</p></article>
+					<article><strong>Simulated IoT sensors</strong><p>Sensor readings are simulated now and sent through the REST API shape planned for ESP32 or NodeMCU devices.</p></article>
+					<article><strong>Demo payments only</strong><p>GPay (Demo) and Cash are simulations. No real payment credentials are collected or processed.</p></article>
+				</div>
+			</section>
+		</section>
+
+		<section id="admin-page" class="page-view" aria-labelledby="admin-title" hidden>
+			<div class="page-heading compact">
+				<p class="eyebrow">ADMINISTRATION</p>
+				<h1 id="admin-title">Lot <span>dashboard.</span></h1>
+			</div>
+			<section class="panel">
+				<div id="dashboard-stats" class="stats-grid"></div>
+				<div class="admin-columns">
+					<div>
+						<h2>Sensor controls</h2>
+						<p class="muted">Simulate sensor readings; device updates use the same REST endpoint.</p>
+						<div id="admin-slots" class="admin-slot-list"></div>
+					</div>
+					<div>
+						<h2>Recent bookings</h2>
+						<div id="admin-bookings" class="booking-list"></div>
+					</div>
+				</div>
+			</section>
+		</section>
+	</main>
+	<footer>Spideyy Parking <span>·</span> Chennai parking, clearly.</footer>
+</body>
+</html>
